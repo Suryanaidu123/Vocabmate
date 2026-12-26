@@ -632,7 +632,7 @@ export function SpeakPage() {
                   value={draft}
                   onChange={(e) => setDraft(e.target.value)}
                   placeholder="Speak or type your reply (editable before sending)..."
-                  className="h-11 min-w-[12rem] flex-1 rounded-md border border-border-strong bg-surface px-4 text-sm text-foreground"
+                  className="h-11 min-w-0 flex-1 rounded-md border border-border-strong bg-surface px-3.5 text-sm text-foreground sm:px-4"
                 />
                 <Button type="submit" disabled={!draft.trim() || isBusy}>
                   <Send className="h-4 w-4" aria-hidden="true" />

@@ -243,8 +243,8 @@ export function SentenceBuilderPage() {
         badge="Offline reviewed engine"
       />
 
-      {/* Editorial Underline Tabs */}
-      <nav className="flex flex-wrap gap-6 border-b border-border" role="tablist">
+      {/* Editorial Underline Tabs (single-row scrollable on mobile) */}
+      <nav className="no-scrollbar flex gap-5 overflow-x-auto whitespace-nowrap border-b border-border" role="tablist">
         {(
           [
             ['builder', t('sentences.tabBuilder')],
@@ -262,7 +262,7 @@ export function SentenceBuilderPage() {
               aria-selected={active}
               onClick={() => setTab(id)}
               className={cn(
-                'relative pb-3 text-sm font-medium transition-colors cursor-pointer',
+                'relative shrink-0 pb-3 text-sm font-medium transition-colors cursor-pointer',
                 active
                   ? 'font-semibold text-foreground'
                   : 'text-foreground-muted hover:text-foreground',

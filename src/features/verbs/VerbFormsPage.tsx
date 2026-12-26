@@ -281,8 +281,8 @@ export function VerbFormsPage() {
         ))}
       </section>
 
-      {/* Editorial underline tabs */}
-      <nav className="flex flex-wrap gap-6 border-b border-border" role="tablist">
+      {/* Editorial underline tabs (single-row scrollable on mobile) */}
+      <nav className="no-scrollbar flex gap-5 overflow-x-auto whitespace-nowrap border-b border-border" role="tablist">
         {(
           [
             ['ledger', t('verbs.tabLedger')],
@@ -301,7 +301,7 @@ export function VerbFormsPage() {
               aria-selected={active}
               onClick={() => setTab(id)}
               className={cn(
-                'relative pb-3 text-sm font-medium transition-colors cursor-pointer',
+                'relative shrink-0 pb-3 text-sm font-medium transition-colors cursor-pointer',
                 active
                   ? 'font-semibold text-foreground'
                   : 'text-foreground-muted hover:text-foreground',
@@ -333,7 +333,7 @@ export function VerbFormsPage() {
           >
             {/* Search & filter strip */}
             <div className="flex flex-wrap items-center gap-3">
-              <div className="relative min-w-[14rem] flex-1">
+              <div className="relative min-w-0 w-full flex-1 sm:min-w-[14rem]">
                 <Search
                   className="pointer-events-none absolute top-1/2 start-3 h-4 w-4 -translate-y-1/2 text-foreground-muted"
                   aria-hidden="true"

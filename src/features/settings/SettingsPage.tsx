@@ -170,7 +170,7 @@ export function SettingsPage() {
               setSelectedVoice(e.target.value);
               setPreferredVoiceName(e.target.value);
             }}
-            className="h-10 min-w-[16rem] flex-1 rounded-md border border-border-strong bg-background px-3 text-sm text-foreground"
+            className="h-10 w-full min-w-0 flex-1 rounded-md border border-border-strong bg-background px-3 text-sm text-foreground sm:w-auto sm:min-w-[16rem]"
           >
             <option value="">Auto (best natural female voice)</option>
             {voices.map((v) => (

@@ -545,7 +545,7 @@ export function DailyWordsPage() {
       />
 
       {/* Crisp Single-Row Scrollable Sliding Pill Tabs */}
-      <div className="flex w-full gap-1 overflow-x-auto rounded-2xl border border-border bg-surface p-1.5 shadow-xs" role="tablist">
+      <div className="no-scrollbar flex w-full gap-1 overflow-x-auto rounded-2xl border border-border bg-surface p-1.5 shadow-xs" role="tablist">
         {(
           [
             ['today', t('dailyWords.tabToday')],
@@ -598,7 +598,7 @@ export function DailyWordsPage() {
               percent={Math.round((todayLearnedCount / Math.max(1, todayWords.length)) * 100)}
               colorClass={todayLearnedCount === 5 ? 'bg-success' : 'bg-primary'}
             />
-            <div className="grid grid-cols-5 gap-2">
+            <div className="no-scrollbar flex gap-2 overflow-x-auto pb-0.5 sm:grid sm:grid-cols-5 sm:overflow-visible sm:pb-0">
               {todayWords.map((w, idx) => {
                 const done = stateMap.get(w.id)?.learned;
                 const selected = idx === activeIdx;
@@ -608,7 +608,7 @@ export function DailyWordsPage() {
                     type="button"
                     onClick={() => setActiveIdx(idx)}
                     className={cn(
-                      'rounded-xl border px-2 py-2 text-center text-xs font-semibold transition-all cursor-pointer',
+                      'shrink-0 rounded-xl border px-3.5 py-2 text-center text-xs font-semibold transition-all cursor-pointer sm:shrink sm:px-2',
                       selected
                         ? 'border-primary bg-primary text-primary-foreground shadow-sm'
                         : done
@@ -698,7 +698,7 @@ export function DailyWordsPage() {
       ) : tab === 'history' ? (
         <div className="space-y-4">
           <div className="flex flex-wrap gap-2">
-            <div className="relative min-w-[12rem] flex-1">
+            <div className="relative min-w-0 w-full flex-1 sm:min-w-[12rem]">
               <Search
                 className="pointer-events-none absolute top-1/2 start-3 h-4 w-4 -translate-y-1/2 text-foreground-muted"
                 aria-hidden="true"

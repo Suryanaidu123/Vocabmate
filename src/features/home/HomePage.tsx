@@ -79,7 +79,7 @@ export function HomePage() {
             <p className="vm-eyebrow">
               {currentLevel.code} · {currentLevel.name} · {today}
             </p>
-            <h1 className="font-display text-4xl font-semibold leading-[1.08] tracking-tight text-foreground sm:text-5xl">
+            <h1 className="font-display text-3xl font-semibold leading-[1.12] tracking-tight text-foreground sm:text-5xl">
               {isNewLearner ? t('dashboard.welcomeNew') : t('dashboard.welcomeBack')}
             </h1>
             <p className="text-[0.98rem] leading-relaxed text-foreground-secondary">
@@ -91,11 +91,11 @@ export function HomePage() {
             </p>
           </div>
 
-          <div className="flex shrink-0 flex-wrap items-center gap-3">
+          <div className="flex w-full shrink-0 flex-col gap-2.5 sm:w-auto sm:flex-row sm:items-center sm:gap-3">
             {nextStep.kind === 'lesson' ? (
               <Link
                 to={`/roadmap/lesson/${nextStep.lesson.id}`}
-                className="vm-glow-btn inline-flex h-11 items-center gap-2 rounded-md px-5 text-sm font-medium"
+                className="vm-glow-btn inline-flex h-11 w-full items-center justify-center gap-2 rounded-md px-5 text-sm font-medium sm:w-auto"
               >
                 {t('dashboard.continueLearning')}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -103,7 +103,7 @@ export function HomePage() {
             ) : nextStep.kind === 'exam' ? (
               <Link
                 to={`/roadmap/exam/${nextStep.level.code}`}
-                className="vm-glow-btn inline-flex h-11 items-center gap-2 rounded-md px-5 text-sm font-medium"
+                className="vm-glow-btn inline-flex h-11 w-full items-center justify-center gap-2 rounded-md px-5 text-sm font-medium sm:w-auto"
               >
                 {t('dashboard.takeFinalExam', { level: nextStep.level.code })}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -111,7 +111,7 @@ export function HomePage() {
             ) : (
               <Link
                 to="/roadmap"
-                className="vm-glow-btn inline-flex h-11 items-center gap-2 rounded-md px-5 text-sm font-medium"
+                className="vm-glow-btn inline-flex h-11 w-full items-center justify-center gap-2 rounded-md px-5 text-sm font-medium sm:w-auto"
               >
                 <Trophy className="h-4 w-4" aria-hidden="true" />
                 {t('common.review')}
@@ -120,7 +120,7 @@ export function HomePage() {
 
             <Link
               to="/speak"
-              className="inline-flex h-11 items-center rounded-md border border-border-strong bg-surface px-4 text-sm font-medium text-foreground transition-colors hover:bg-surface-muted"
+              className="inline-flex h-11 w-full items-center justify-center rounded-md border border-border-strong bg-surface px-4 text-sm font-medium text-foreground transition-colors hover:bg-surface-muted sm:w-auto"
             >
               {t('nav.speak')}
             </Link>
