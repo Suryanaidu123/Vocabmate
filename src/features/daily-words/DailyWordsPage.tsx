@@ -544,8 +544,8 @@ export function DailyWordsPage() {
         badge={t('dailyWords.progressLabel', { done: todayLearnedCount })}
       />
 
-      {/* Animated Sliding Pill Tabs */}
-      <div className="inline-flex flex-wrap gap-1 rounded-2xl border border-border bg-surface/80 p-1.5 backdrop-blur-sm" role="tablist">
+      {/* Crisp Single-Row Scrollable Sliding Pill Tabs */}
+      <div className="flex w-full gap-1 overflow-x-auto rounded-2xl border border-border bg-surface p-1.5 shadow-xs" role="tablist">
         {(
           [
             ['today', t('dailyWords.tabToday')],
@@ -564,18 +564,18 @@ export function DailyWordsPage() {
               aria-selected={active}
               onClick={() => setTab(id)}
               className={cn(
-                'relative rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer active:scale-95',
+                'relative shrink-0 whitespace-nowrap rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer active:scale-95',
                 active
-                  ? 'text-primary'
+                  ? 'text-primary-foreground'
                   : 'text-foreground-secondary hover:text-foreground',
               )}
             >
               {active ? (
                 <motion.span
                   layoutId="daily-tab-pill"
-                  transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                  transition={{ type: 'spring', stiffness: 520, damping: 36, mass: 0.8 }}
                   aria-hidden="true"
-                  className="absolute inset-0 rounded-xl border border-primary-border bg-primary-soft shadow-xs"
+                  className="absolute inset-0 rounded-xl bg-primary shadow-xs"
                 />
               ) : null}
               <span className="relative z-10">{label}</span>

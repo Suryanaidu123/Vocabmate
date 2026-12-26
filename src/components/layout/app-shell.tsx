@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { Outlet, useLocation } from 'react-router-dom';
 import { BottomNav } from '@/components/layout/bottom-nav';
@@ -26,19 +26,18 @@ export function AppShell() {
         <main
           id="main-content"
           tabIndex={-1}
-          className="mx-auto w-full max-w-[78rem] flex-1 px-4 py-7 pb-[calc(var(--bottom-nav-height)+3.25rem)] outline-none sm:px-7 lg:px-10 lg:py-9 lg:pb-14"
+          className="mx-auto w-full max-w-[78rem] flex-1 px-4 pt-5 pb-[calc(5.85rem+env(safe-area-inset-bottom))] outline-none sm:px-7 lg:px-10 lg:py-9 lg:pb-14"
         >
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.div
-              key={pathname}
-              initial={{ opacity: 0, y: 10, scale: 0.994 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -6, scale: 0.996 }}
-              transition={{ duration: 0.22, ease: EASE_PREMIUM }}
-            >
-              <Outlet />
-            </motion.div>
-          </AnimatePresence>
+          {/* Instant non-blocking GPU-only mount transition (60fps native feel on Android WebView) */}
+          <motion.div
+            key={pathname}
+            initial={{ opacity: 0.01, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.18, ease: EASE_PREMIUM }}
+            style={{ willChange: 'transform, opacity' }}
+          >
+            <Outlet />
+          </motion.div>
         </main>
       </div>
 

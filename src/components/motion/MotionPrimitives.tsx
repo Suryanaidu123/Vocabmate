@@ -31,8 +31,8 @@ export function PageTransition({
 export function StaggerContainer({
   children,
   className = '',
-  delayChildren = 0.04,
-  staggerChildren = 0.06,
+  delayChildren = 0.01,
+  staggerChildren = 0.035,
 }: {
   children: ReactNode;
   className?: string;
@@ -66,12 +66,11 @@ export function StaggerItem({
   return (
     <motion.div
       variants={{
-        hidden: { opacity: 0, y: 14, scale: 0.985 },
+        hidden: { opacity: 0.01, y: 8 },
         visible: {
           opacity: 1,
           y: 0,
-          scale: 1,
-          transition: { duration: 0.38, ease: EASE_PREMIUM },
+          transition: { duration: 0.22, ease: EASE_PREMIUM },
         },
       }}
       className={className}
