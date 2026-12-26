@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">VocabMate</string>
+    <string name="title_activity_main">VocabMate</string>
+    <string name="package_name">app.vocabmate.learning</string>
+    <string name="custom_url_scheme">app.vocabmate.learning</string>
+</resources>

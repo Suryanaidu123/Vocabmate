@@ -1,0 +1,228 @@
+import type { GrammarTopic } from '@/types/domain';
+
+export const GRAMMAR_TOPICS: GrammarTopic[] = [
+  {
+    id: 'gr-parts-of-speech',
+    title: 'Parts of Speech (Overview)',
+    teTitle: 'భాషా భాగాలు',
+    category: 'Foundations',
+    teExplanation: 'ఇంగ్లీష్‌లోని ప్రతి పదం 8 ప్రధాన భాగాలలో ఒకదానికి చెందుతుంది: Noun, Pronoun, Verb, Adjective, Adverb, Preposition, Conjunction, Interjection.',
+    enDefinition: 'The eight grammatical categories that describe how words function inside a sentence.',
+    formula: 'Noun / Pronoun + Verb (+ Adverb / Adjective / Object)',
+    examples: [
+      { en: 'The smart student reads quickly.', te: 'తెలివైన విద్యార్థి వేగంగా చదువుతాడు.', hi: 'होशियार छात्र तेज़ी से पढ़ता है।' },
+    ],
+    wrongVsCorrect: [
+      { wrong: 'He runs quick.', correct: 'He runs quickly.', teNote: 'క్రియ (runs) ను వివరించడానికి adverb (quickly) కావాలి.' },
+    ],
+    quiz: [
+      {
+        id: 'gq-pos-1',
+        type: 'part_of_speech',
+        difficulty: 'A1',
+        topic: 'Parts of Speech',
+        prompt: 'In "She wrote a clear message", what part of speech is "clear"?',
+        options: ['Noun', 'Verb', 'Adjective', 'Adverb'],
+        correctAnswer: 'Adjective',
+        teExplanation: '"message" అనే నామవాచకాన్ని వివరిస్తున్నందున "clear" ఒక Adjective (విశేషణం).',
+        enExplanation: '"clear" modifies the noun "message", so it is an adjective.',
+      },
+    ],
+  },
+  {
+    id: 'gr-articles',
+    title: 'Articles (A, An, The)',
+    teTitle: 'ఆర్టికల్స్ (A, An, The)',
+    category: 'Foundations',
+    teExplanation: 'అక్షరాన్ని కాదు, ఉచ్చారణ శబ్దాన్ని (sound) చూసి "a" లేదా "an" ఎంచుకోవాలి. అచ్చు శబ్దం (vowel sound) ముందు "an", హల్లు శబ్దం ముందు "a", ప్రత్యేకమైన లేదా ఇప్పటికే తెలిసిన దాని ముందు "the" వాడండి.',
+    enDefinition: 'Determiners that signal whether a noun refers to something general (a/an) or specific (the).',
+    formula: 'a + consonant sound | an + vowel sound | the + specific noun',
+    examples: [
+      { en: 'I met an honest doctor at the clinic.', te: 'క్లినిక్‌లో నేను ఒక నిజాయితీగల వైద్యుడిని కలిశాను.', hi: 'मैं क्लिनिक में एक ईमानदार डॉक्टर से मिला।' },
+      { en: 'She bought a university textbook.', te: 'ఆమె ఒక విశ్వవిద్యాలయ పాఠ్యపుస్తకం కొన్నది.', hi: 'उसने एक विश्वविद्यालय की पाठ्यपुस्तक खरीदी।' },
+    ],
+    wrongVsCorrect: [
+      { wrong: 'He is a engineer.', correct: 'He is an engineer.', teNote: '"engineer" vowel sound తో ప్రారంభమవుతుంది.' },
+      { wrong: 'Give me an one-rupee coin.', correct: 'Give me a one-rupee coin.', teNote: '"one" /w/ శబ్దంతో ప్రారంభమవుతుంది కాబట్టి "a" సరైనది.' },
+    ],
+    quiz: [
+      {
+        id: 'gq-art-1',
+        type: 'fill_blank',
+        difficulty: 'A1',
+        topic: 'Articles',
+        prompt: 'We waited for ___ hour outside.',
+        options: ['a', 'an', 'the', 'no article'],
+        correctAnswer: 'an',
+        teExplanation: '"hour" లో "h" నిశ్శబ్దం; ఇది "అవర్" అనే vowel sound తో మొదలవుతుంది.',
+        enExplanation: 'The "h" in "hour" is silent, so it begins with a vowel sound.',
+      },
+    ],
+  },
+  {
+    id: 'gr-tenses',
+    title: 'Core Tenses Guide',
+    teTitle: 'ప్రధాన కాలాలు (Tenses)',
+    category: 'Verbs & Tenses',
+    teExplanation: 'ఒక పని ఎప్పుడు జరిగింది, కొనసాగుతోందా లేదా పూర్తయిందా అని చెప్పడానికి Tenses (Past, Present, Future — ప్రతిదానిలో Simple, Continuous, Perfect, Perfect Continuous) ఉపయోగిస్తారు.',
+    enDefinition: 'Verb forms indicating time (past, present, future) and aspect (simple, continuous, perfect).',
+    formula: 'Present Perf: Sub + have/has + V3 | Continuous: Sub + be + V-ing',
+    examples: [
+      { en: 'I have lived in Hyderabad since 2021.', te: 'నేను 2021 నుండి హైదరాబాద్‌లో నివసిస్తున్నాను.', hi: 'मैं 2021 से हैदराबाद में रह रहा हूँ।' },
+      { en: 'They are preparing for the exam now.', te: 'వారు ఇప్పుడు పరీక్షకు సిద్ధమవుతున్నారు.', hi: 'वे अभी परीक्षा की तैयारी कर रहे हैं।' },
+    ],
+    wrongVsCorrect: [
+      { wrong: 'I am living here since 2021.', correct: 'I have been living here since 2021.', teNote: '"since" లేదా "for" తో సమయ వ్యవధిని చెప్పడానికి Present Perfect Continuous వాడాలి.' },
+    ],
+    quiz: [
+      {
+        id: 'gq-ten-1',
+        type: 'grammar_fix',
+        difficulty: 'B1',
+        topic: 'Tenses',
+        prompt: 'Choose the correct sentence using "for two years":',
+        options: [
+          'She is working here for two years.',
+          'She has been working here for two years.',
+          'She works here since two years.',
+          'She working here for two years.',
+        ],
+        correctAnswer: 'She has been working here for two years.',
+        teExplanation: 'గతంలో మొదలై ఇప్పటికీ కొనసాగుతున్న పనికి "has been + V-ing" వాడతారు.',
+        enExplanation: 'Use Present Perfect Continuous for actions continuing up to now with "for/since".',
+      },
+    ],
+  },
+  {
+    id: 'gr-sva',
+    title: 'Subject–Verb Agreement',
+    teTitle: 'కర్త–క్రియ సమన్వయం',
+    category: 'Sentence Rules',
+    teExplanation: 'కర్త ఏకవచనం (Singular) అయితే క్రియ కూడా ఏకవచనంలో ఉండాలి. కర్త బహువచనం (Plural) అయితే క్రియ బహువచనంలో ఉండాలి.',
+    enDefinition: 'A verb must agree in number (singular or plural) with its true subject.',
+    formula: 'Singular Sub → Verb+s/is/has | Plural Sub → Base Verb/are/have',
+    examples: [
+      { en: 'The list of items is on the desk.', te: 'వస్తువుల జాబితా బల్లపై ఉంది.', hi: 'वस्तुओं की सूची मेज़ पर है।' },
+    ],
+    wrongVsCorrect: [
+      { wrong: 'Everyone have a book.', correct: 'Everyone has a book.', teNote: '"Everyone" ఎప్పుడూ ఏకవచనంగా పరిగణించబడుతుంది.' },
+      { wrong: 'The quality of these apples are good.', correct: 'The quality of these apples is good.', teNote: 'ఇక్కడ అసలు కర్త "quality" (ఏకవచనం), "apples" కాదు.' },
+    ],
+    quiz: [
+      {
+        id: 'gq-sva-1',
+        type: 'fill_blank',
+        difficulty: 'A2',
+        topic: 'Subject-Verb Agreement',
+        prompt: 'Neither of the answers ___ correct.',
+        options: ['are', 'were', 'is', 'have'],
+        correctAnswer: 'is',
+        teExplanation: '"Neither of..." సాధారణంగా ఏకవచన క్రియ (is) తీసుకుంటుంది.',
+        enExplanation: '"Neither" takes a singular verb in standard formal English.',
+      },
+    ],
+  },
+  {
+    id: 'gr-passive',
+    title: 'Active & Passive Voice',
+    teTitle: 'కర్తరి మరియు కర్మణి వాక్యాలు',
+    category: 'Intermediate',
+    teExplanation: 'పని చేసిన వ్యక్తి కంటే ఆ పని (ఫలితం) ముఖ్యమైనప్పుడు Passive Voice ఉపయోగిస్తాము.',
+    enDefinition: 'Active highlights the doer; Passive highlights the action or receiver using "be + past participle (V3)".',
+    formula: 'Object + be (am/is/are/was/were/been) + V3 (+ by Subject)',
+    examples: [
+      { en: 'Active: The chef cooked dinner. → Passive: Dinner was cooked by the chef.', te: 'భోజనం వంటవానిచే వండబడింది.', hi: 'रात का खाना रसोइये द्वारा बनाया गया था।' },
+    ],
+    wrongVsCorrect: [
+      { wrong: 'The email was send yesterday.', correct: 'The email was sent yesterday.', teNote: 'Passive voice లో ఎప్పుడూ క్రియ మూడవ రూపం (V3 = sent) వాడాలి.' },
+    ],
+    quiz: [
+      {
+        id: 'gq-pas-1',
+        type: 'mcq',
+        difficulty: 'B1',
+        topic: 'Passive Voice',
+        prompt: 'Convert to passive: "They built this bridge in 2015."',
+        options: [
+          'This bridge built in 2015.',
+          'This bridge was built in 2015.',
+          'This bridge is build in 2015.',
+          'This bridge were built in 2015.',
+        ],
+        correctAnswer: 'This bridge was built in 2015.',
+        teExplanation: 'భూతకాలం (built) కాబట్టి Passive లో "was + V3 (built)" రావాలి.',
+        enExplanation: 'Simple past passive uses "was/were + past participle".',
+      },
+    ],
+  },
+  {
+    id: 'gr-reported-speech',
+    title: 'Direct & Indirect Speech',
+    teTitle: 'ప్రత్యక్ష మరియు పరోక్ష కథనం',
+    category: 'Intermediate',
+    teExplanation: 'ఒకరు చెప్పిన మాటలను ఉన్నది ఉన్నట్లుగా కోట్స్‌లో రాస్తే Direct Speech. ఆ భావాన్ని మనం తిరిగి చెప్తే Indirect Speech (సాధారణంగా tense ఒక అడుగు వెనక్కి వెళ్తుంది).',
+    enDefinition: 'Reported (indirect) speech summarizes someone’s words without quotation marks, typically backshifting present tense to past.',
+    formula: 'Direct: "I am busy." → Indirect: He said that he was busy.',
+    examples: [
+      { en: 'She said that she would call me later.', te: 'తర్వాత కాల్ చేస్తానని ఆమె చెప్పింది.', hi: 'उसने कहा कि वह मुझे बाद में फोन करेगी।' },
+    ],
+    wrongVsCorrect: [
+      { wrong: 'He told that he is tired.', correct: 'He said that he was tired.', teNote: '"told" తర్వాత తప్పనిసరిగా వ్యక్తి (me/him/us) ఉండాలి, లేకపోతే "said" వాడాలి.' },
+    ],
+    quiz: [
+      {
+        id: 'gq-rep-1',
+        type: 'grammar_fix',
+        difficulty: 'B1',
+        topic: 'Indirect Speech',
+        prompt: 'Which sentence is correct?',
+        options: [
+          'She told that she passed.',
+          'She said me that she passed.',
+          'She told me that she had passed.',
+          'She tell me she passed.',
+        ],
+        correctAnswer: 'She told me that she had passed.',
+        teExplanation: '"told" తర్వాత "me" ఉండి tense సరిగ్గా మార్చబడింది.',
+        enExplanation: '"Tell" requires an object ("me"), and past shifts to past perfect.',
+      },
+    ],
+  },
+  {
+    id: 'gr-common-mistakes',
+    title: 'Common Mistakes by Telugu & Hindi Speakers',
+    teTitle: 'సాధారణ వ్యాకరణ పొరపాట్లు',
+    category: 'Practical Fixes',
+    teExplanation: 'మాతృభాషా వాక్య నిర్మాణాన్ని అక్షరాలా ఇంగ్లీష్‌లోకి అనువదించడం వల్ల కొన్ని సాధారణ తప్పులు జరుగుతాయి. వాటిని నేర్చుకుని నివారించండి.',
+    enDefinition: 'High-frequency phrasing fixes for learners transitioning from Indian languages to English.',
+    formula: 'Focus on English word order & uncountable nouns',
+    examples: [
+      { en: 'Say "I am going home" (not "going to home").', te: '"home" ముందు "to" అవసరం లేదు.', hi: '"home" से पहले "to" नहीं लगता।' },
+      { en: 'Say "Did you return?" (not "Did you returned?").', te: '"Did" తర్వాత ఎప్పుడూ మొదటి రూపం (V1) వాడాలి.', hi: '"Did" के बाद हमेशा क्रिया का पहला रूप आता है।' },
+    ],
+    wrongVsCorrect: [
+      { wrong: 'I have a good news.', correct: 'I have good news.', teNote: '"news" ఎప్పుడూ uncountable noun; "a" రాదు.' },
+      { wrong: 'Please revert back.', correct: 'Please reply.', teNote: '"revert" లోనే తిరిగి స్పందించడం ఉంది; "back" అవసరం లేదు.' },
+      { wrong: 'What is your good name?', correct: 'May I know your name?', teNote: 'సహజమైన ఇంగ్లీష్‌లో "good name" వాడరు.' },
+    ],
+    quiz: [
+      {
+        id: 'gq-cm-1',
+        type: 'grammar_fix',
+        difficulty: 'A2',
+        topic: 'Common Mistakes',
+        prompt: 'Pick the natural, correct sentence:',
+        options: [
+          'Did you completed the homework?',
+          'Did you complete the homework?',
+          'Do you completed the homework?',
+          'Did you completing the homework?',
+        ],
+        correctAnswer: 'Did you complete the homework?',
+        teExplanation: '"Did" ఉపయోగించినప్పుడు క్రియ ఎప్పుడూ V1 ("complete") గా ఉండాలి.',
+        enExplanation: 'After auxiliary "did", always use the base verb.',
+      },
+    ],
+  },
+];
+
