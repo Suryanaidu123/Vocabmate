@@ -5,11 +5,14 @@ import { BottomNav } from '@/components/layout/bottom-nav';
 import { Sidebar } from '@/components/layout/sidebar';
 import { TopBar } from '@/components/layout/top-bar';
 import { EASE_PREMIUM } from '@/components/motion/MotionPrimitives';
+import { useKeyboardOpen } from '@/hooks/useKeyboardOpen';
 import { useNativeAppBridge } from '@/hooks/useNativeAppBridge';
+import { cn } from '@/lib/utils';
 
 export function AppShell() {
   const { t } = useTranslation();
   const { pathname } = useLocation();
+  const keyboardOpen = useKeyboardOpen();
   useNativeAppBridge();
 
   return (
@@ -26,9 +29,13 @@ export function AppShell() {
         <main
           id="main-content"
           tabIndex={-1}
-          className="mx-auto w-full max-w-[78rem] flex-1 px-4 pt-5 pb-[calc(5.85rem+env(safe-area-inset-bottom))] outline-none sm:px-7 lg:px-10 lg:py-9 lg:pb-14"
+          className={cn(
+            'mx-auto w-full max-w-[78rem] flex-1 px-4 pt-5 outline-none sm:px-7 lg:px-10 lg:py-9 lg:pb-14',
+            keyboardOpen
+              ? 'pb-4'
+              : 'pb-[calc(5.85rem+env(safe-area-inset-bottom))]',
+          )}
         >
-          {/* Instant non-blocking GPU-only mount transition (60fps native feel on Android WebView) */}
           <motion.div
             key={pathname}
             initial={{ opacity: 0.01, y: 8 }}

@@ -35,10 +35,13 @@ import {
   buildTransparentReport,
   type TurnAnalysis,
 } from '@/lib/speakingCoach';
+import { Capacitor } from '@capacitor/core';
 import {
   createSpeechRecognizer,
   isSpeechRecognitionSupported,
+  recognizeNativeSpeech,
   speakText,
+  stopNativeSpeech,
 } from '@/lib/speech';
 import { isSupabaseConfigured, supabase } from '@/lib/supabase';
 import { cn } from '@/lib/utils';
@@ -196,6 +199,27 @@ export function SpeakPage() {
   };
 
   const toggleMic = () => {
+    // Native Android APK speech recognition
+    if (Capacitor.isNativePlatform()) {
+      if (isListening) {
+        void stopNativeSpeech();
+        setIsListening(false);
+        return;
+      }
+      setVoiceNote('Listening via Android microphone...');
+      setIsListening(true);
+      void recognizeNativeSpeech('en-US').then((res) => {
+        setIsListening(false);
+        if (res.text) {
+          setDraft((prev) => (prev ? `${prev} ${res.text}` : res.text!));
+          setVoiceNote('Transcript ready — review or edit before sending.');
+        } else if (res.error) {
+          setVoiceNote(res.error);
+        }
+      });
+      return;
+    }
+
     if (!isSpeechRecognitionSupported()) {
       setVoiceNote(t('lesson.sttUnavailable'));
       return;

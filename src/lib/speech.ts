@@ -1,6 +1,11 @@
+import { Capacitor } from '@capacitor/core';
+import { SpeechRecognition } from '@capacitor-community/speech-recognition';
+import { TextToSpeech } from '@capacitor-community/text-to-speech';
+
 export const VOICE_PREF_STORAGE_KEY = 'vocabmate.preferred-voice';
 
 export function isSpeechSynthesisSupported(): boolean {
+  if (Capacitor.isNativePlatform()) return true;
   return typeof window !== 'undefined' && 'speechSynthesis' in window;
 }
 
@@ -58,7 +63,7 @@ function scoreVoice(voice: SpeechSynthesisVoice, targetLang: string): number {
 }
 
 export function getAvailableEnglishVoices(): SpeechSynthesisVoice[] {
-  if (!isSpeechSynthesisSupported()) return [];
+  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return [];
   const voices = window.speechSynthesis.getVoices();
   return voices
     .filter((v) => v.lang.toLowerCase().startsWith('en'))
@@ -106,15 +111,48 @@ function pickBestVoice(lang: 'en-US' | 'te-IN' | 'hi-IN'): SpeechSynthesisVoice 
   return bestScore > -100 ? best : null;
 }
 
+/**
+ * Dual-engine voice playback:
+ * - On Android APK: uses native Android TextToSpeech engine (reliable & works offline!).
+ * - On Web browser: uses SpeechSynthesis with preferred clear female English voice.
+ */
 export function speakText(
   text: string,
   lang: 'en-US' | 'te-IN' | 'hi-IN' = 'en-US',
   rate = 0.94,
 ): boolean {
-  if (!isSpeechSynthesisSupported() || !text.trim()) return false;
+  const clean = text.trim();
+  if (!clean) return false;
+
+  if (Capacitor.isNativePlatform()) {
+    void (async () => {
+      try {
+        await TextToSpeech.stop().catch(() => {});
+        await TextToSpeech.speak({
+          text: clean,
+          lang,
+          rate: Math.max(0.5, Math.min(1.5, rate)),
+          pitch: 1.04,
+          volume: 1.0,
+          category: 'ambient',
+        });
+      } catch {
+        // Fallback to Web SpeechSynthesis if native TTS engine is missing on device
+        if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+          const u = new SpeechSynthesisUtterance(clean);
+          u.lang = lang;
+          u.rate = rate;
+          window.speechSynthesis.speak(u);
+        }
+      }
+    })();
+    return true;
+  }
+
+  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return false;
   try {
     window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(text);
+    const utterance = new SpeechSynthesisUtterance(clean);
     utterance.lang = lang;
     utterance.rate = Math.max(0.5, Math.min(1.5, rate));
     utterance.pitch = 1.03;
@@ -134,7 +172,11 @@ export function speakText(
 }
 
 export function stopSpeaking(): void {
-  if (isSpeechSynthesisSupported()) {
+  if (Capacitor.isNativePlatform()) {
+    void TextToSpeech.stop().catch(() => {});
+    return;
+  }
+  if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
     window.speechSynthesis.cancel();
   }
 }
@@ -160,15 +202,56 @@ interface SpeechRecognitionInstanceLike {
 }
 
 export function isSpeechRecognitionSupported(): boolean {
+  if (Capacitor.isNativePlatform()) return true;
   if (typeof window === 'undefined') return false;
   const w = window as unknown as Record<string, unknown>;
   return Boolean(w.SpeechRecognition || w.webkitSpeechRecognition);
 }
 
+/**
+ * Native Android speech-to-text helper powered by @capacitor-community/speech-recognition.
+ * Requests RECORD_AUDIO permission automatically and returns recognized text.
+ */
+export async function recognizeNativeSpeech(
+  lang: 'en-US' | 'te-IN' | 'hi-IN' = 'en-US',
+): Promise<{ text?: string; error?: string }> {
+  try {
+    const avail = await SpeechRecognition.available();
+    if (!avail.available) {
+      return { error: 'Speech recognition service is unavailable on this Android device.' };
+    }
+    const perm = await SpeechRecognition.checkPermissions();
+    if (perm.speechRecognition !== 'granted') {
+      const req = await SpeechRecognition.requestPermissions();
+      if (req.speechRecognition !== 'granted') {
+        return { error: 'Microphone permission denied. Enable Microphone in Android Settings.' };
+      }
+    }
+    const res = await SpeechRecognition.start({
+      language: lang,
+      maxResults: 1,
+      prompt: 'Speak in English now...',
+      partialResults: false,
+      popup: true,
+    });
+    const spoken = res.matches?.[0]?.trim();
+    return spoken ? { text: spoken } : { error: 'Did not catch that. Please try again.' };
+  } catch (err) {
+    return {
+      error: err instanceof Error ? err.message : 'Microphone error. Please try typing below.',
+    };
+  }
+}
+
+export async function stopNativeSpeech(): Promise<void> {
+  if (!Capacitor.isNativePlatform()) return;
+  await SpeechRecognition.stop().catch(() => {});
+}
+
 export function createSpeechRecognizer(
   lang: 'en-US' | 'te-IN' | 'hi-IN' = 'en-US',
 ): SpeechRecognitionInstanceLike | null {
-  if (!isSpeechRecognitionSupported()) return null;
+  if (typeof window === 'undefined') return null;
   const w = window as unknown as {
     SpeechRecognition?: new () => SpeechRecognitionInstanceLike;
     webkitSpeechRecognition?: new () => SpeechRecognitionInstanceLike;
