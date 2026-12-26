@@ -1,4 +1,4 @@
-import { getAiStatus, runAiRequest, type AiRequestPayload } from '../server/aiHandler';
+import { getAiStatus, runAiRequest, type AiRequestPayload } from '../server/aiHandler.js';
 
 interface VercelReq {
   method?: string;
