@@ -42,6 +42,12 @@ android/app/build
 android/.gradle
 android/build
 android/local.properties
+translator-app/node_modules
+translator-app/dist
+translator-app/android/app/build
+translator-app/android/.gradle
+translator-app/android/build
+translator-app/android/local.properties
 *.jks
 *.keystore
 

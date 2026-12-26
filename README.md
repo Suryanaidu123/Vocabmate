@@ -11,13 +11,36 @@
 
 <p align="center">
   <a href="https://github.com/Suryanaidu123/Vocabmate/raw/main/releases/VocabMate-debug.apk">
-    <img src="https://img.shields.io/badge/Download-Android%20APK%20(v1.1)-0284C7?style=for-the-badge&logo=android&logoColor=white" alt="Download Android APK" />
+    <img src="https://img.shields.io/badge/Download-VocabMate%20APK%20(v1.1)-0284C7?style=for-the-badge&logo=android&logoColor=white" alt="Download VocabMate Android APK" />
+  </a>
+  &nbsp;
+  <a href="https://github.com/Suryanaidu123/Vocabmate/raw/main/releases/Translator-debug.apk">
+    <img src="https://img.shields.io/badge/Download-Translator%20APK%20(v1.0)-0F766E?style=for-the-badge&logo=android&logoColor=white" alt="Download Translator Android APK" />
   </a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/Suryanaidu123/Vocabmate/raw/main/releases/VocabMate-debug.apk"><strong>Direct Download: VocabMate-debug.apk (Android)</strong></a>
+  <a href="https://github.com/Suryanaidu123/Vocabmate/raw/main/releases/VocabMate-debug.apk"><strong>Direct Download: VocabMate-debug.apk</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/Suryanaidu123/Vocabmate/raw/main/releases/Translator-debug.apk"><strong>Direct Download: Translator-debug.apk</strong></a>
 </p>
+
+---
+
+## Standalone Translator APK (No Sign-In)
+
+<p>
+  <img src="public/translator-icon.png" width="64" height="64" align="left" alt="Translator App Logo" />
+  <strong>Translator</strong> is a separate lightweight Android APK built purely for fast, real-time <strong>English · తెలుగు · हिन्दी</strong> translation with <strong>no login or sign-up</strong>.<br/>
+  Lives inside <code>translator-app/</code> without affecting the main VocabMate website or APK.
+</p>
+<br clear="left"/>
+
+- **Instant results**: natural translation, target-script transliteration, pronunciation/IPA, part of speech, meaning, practical usage tips, example sentences, synonyms, and antonyms (tap any chip to translate it!).
+- **Native Android voice & share**: listen to both input and output via Android TTS, copy with one tap, or share the full breakdown.
+- **Persistent history**: every translation stays saved automatically on your device with instant search, tap-to-reuse, single delete, and clear all.
+- **Real-time & secure**: works out of the box using live open translation + Free Dictionary API + Datamuse API, and optionally connects to a hosted `/api/ai` endpoint via `VITE_API_BASE_URL` — zero secret API keys are bundled in the APK.
+- **Download**: [**`Translator-debug.apk`**](https://github.com/Suryanaidu123/Vocabmate/raw/main/releases/Translator-debug.apk) (or rebuild from `translator-app/` with `npm run build && npx cap sync android && cd android && .\gradlew.bat assembleDebug`).
 
 ---
 

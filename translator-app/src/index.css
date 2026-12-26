@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --bg: #F2FBF9;
+  --surface: #FFFFFF;
+  --surface-muted: #E4F4F1;
+  --fg: #0C2526;
+  --fg-secondary: #2C5052;
+  --fg-muted: #5B7B7D;
+  --border: #CBE5E1;
+  --primary: #0F766E;
+  --primary-bright: #14B8A6;
+  --accent: #0284C7;
+  --shadow-card: 0 8px 28px -12px rgba(15, 118, 110, 0.16);
+}
+
+:root.dark {
+  color-scheme: dark;
+  --bg: #071415;
+  --surface: #0D2022;
+  --surface-muted: #142F32;
+  --fg: #ECFDFB;
+  --fg-secondary: #B7D9D6;
+  --fg-muted: #7DA5A2;
+  --border: #1C3E41;
+  --primary: #2DD4BF;
+  --primary-bright: #5EEAD4;
+  --accent: #38BDF8;
+  --shadow-card: 0 10px 30px -12px rgba(0, 0, 0, 0.55);
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  max-width: 100%;
+  overflow-x: clip;
+  overscroll-behavior-y: none;
+  -webkit-tap-highlight-color: transparent;
+  font-family: "Inter", "Noto Sans Telugu", "Noto Sans Devanagari", system-ui, sans-serif;
+  background-color: var(--bg);
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+button,
+input,
+select,
+textarea {
+  touch-action: manipulation;
+}
+
+.translator-card-shadow {
+  box-shadow: var(--shadow-card);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes shimmer-slide {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.shimmer-bar {
+  background: linear-gradient(
+    90deg,
+    var(--surface-muted) 25%,
+    color-mix(in oklab, var(--primary) 16%, var(--surface-muted)) 50%,
+    var(--surface-muted) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer-slide 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shimmer-bar {
+    animation: none;
+  }
+  html,
+  body {
+    transition: none;
+  }
+}
