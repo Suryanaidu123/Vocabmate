@@ -1,36 +1,113 @@
-# VocabMate
+<p align="center">
+  <img src="public/app-icon.png" width="96" height="96" alt="VocabMate Logo" />
+</p>
 
-A complete, offline-first multilingual English learning platform designed for Telugu and Hindi speakers. Built as an installable Progressive Web App (PWA) ready for Vercel + Supabase deployment and future Capacitor Android packaging.
+<h1 align="center">VocabMate</h1>
 
-## Key Capabilities
+<p align="center">
+  <strong>Structured English learning platform &amp; Android app for Telugu and Hindi speakers.</strong><br/>
+  CEFR A1–C2 Roadmap · AI Speaking Studio · Daily 5 Words · Sentence Builder · Verb Forms · 6-Way Translation
+</p>
 
-- **Home Dashboard:** Real local metrics (streak, lessons completed, saved/mastered words, due reviews), deterministic Word of the Day, onboarding goal setup, and recent searches/translations.
-- **Smart Multilingual Dictionary:** Live English lookups via Free Dictionary API + verified Core Offline Starter Pack supporting English, Telugu Unicode, Hindi Unicode, Romanized Telugu (`andhamaina`, `manchi`, `pusthakam`), and Romanized Hindi (`sundar`, `achha`, `kitab`). Multi-sense meanings, IPA, audio, examples, common mistakes, synonyms/antonyms, save/copy/share.
-- **Multilingual Translator (6 Directions):** TE↔EN, HI↔EN, TE↔HI with automatic script/language detection, spelling-variation normalization, editable transliteration preview, verified offline phrasebook, and replaceable Supabase Edge Function (`ai-language`) backend.
-- **Complete Learning Curriculum & Grammar:** CEFR A1–C2 structured lessons and dedicated grammar library with Telugu explanations, Hindi translations, formulas, wrong-vs-correct fixes, and scored quizzes.
-- **Practice Engine:** Interactive runner supporting MCQ, fill-in-the-blank, synonyms, antonyms, sentence word arrangement, grammar correction, translation, part of speech, missing word, daily challenge, and Telugu mistake explanations.
-- **Speaking, Listening, Reading, Writing & Conversations:** Browser Speech Synthesis (slow/normal), Speech Recognition (honestly distinguished from phonetic grading), self-recording playback, 6 real-life conversation scenarios, Telugu sound guides, graded reading passages, and writing drafts with separate local grammar/spelling/style checks.
-- **History & Personal Vocabulary:** Persistent IndexedDB history across 4 tabs (search, filter, sort, favorites, delete, auto-save toggle, CSV/JSON export), custom vocabulary collections, notes, and SM-2 spaced repetition review.
-- **Offline Engine & PWA:** `vite-plugin-pwa` Service Worker, downloadable content packs with storage quota readout, and safe `syncOutbox` queue.
-- **Supabase Backend & Admin CMS:** Full normalized PostgreSQL migration (`supabase/migrations/001_initial_schema.sql`), strict RLS, Edge Function (`supabase/functions/ai-language/index.ts`), Auth UI (sign up / sign in / password reset), and server-verified RBAC `/admin` route.
+<p align="center">
+  <a href="https://github.com/Suryanaidu123/Vocabmate/raw/main/releases/VocabMate-debug.apk">
+    <img src="https://img.shields.io/badge/Download-Android%20APK%20(v1.0)-0284C7?style=for-the-badge&logo=android&logoColor=white" alt="Download Android APK" />
+  </a>
+</p>
 
-## Documentation
+<p align="center">
+  <a href="https://github.com/Suryanaidu123/Vocabmate/raw/main/releases/VocabMate-debug.apk"><strong>Direct Download: VocabMate-debug.apk (Android)</strong></a>
+</p>
 
-- [ENV_SETUP.md](./ENV_SETUP.md) — Environment variables & Edge Function secrets
-- [DATABASE_SETUP.md](./DATABASE_SETUP.md) — Supabase schema, RLS, admin role, backups
-- [API_DOCUMENTATION.md](./API_DOCUMENTATION.md) — Dictionary API & `ai-language` Edge Function
-- [OFFLINE_GUIDE.md](./OFFLINE_GUIDE.md) — Service Worker, IndexedDB, packs, sync behavior
-- [DEPLOYMENT.md](./DEPLOYMENT.md) — Vercel, Supabase, and Capacitor Android instructions
-- [TESTING.md](./TESTING.md) — Automated tests & manual QA checklist
-- [DEVELOPMENT_STATUS.md](./DEVELOPMENT_STATUS.md) — Live phase status & remaining external integrations
-- [FEATURE_CHECKLIST.md](./FEATURE_CHECKLIST.md) — Feature-by-feature honest checklist
+---
 
-## Quick Start
+## Core Features
+
+| Feature | What It Does |
+| :--- | :--- |
+| **A1–C2 Learning Roadmap** | Winding sequential progression across 6 CEFR levels, 36 structured lessons (70% pass), and 6 Final Exams (80% required to unlock the next level). |
+| **Speak with AI** | Live voice/text conversation studio with editable transcript, gentle/detailed/conversation-only feedback, and transparent performance reports. |
+| **Daily 5 Words** | Five practical everyday English words every day with pronunciation, TE/HI meanings, real conversations, mistakes, quiz, history, and SM-2 revision. |
+| **Sentence Builder** | Turn single words, Telugu/Hindi sentences (SOV → SVO), incomplete drafts, or scrambled tiles into natural English with 12 core structures and Word Order Lab. |
+| **Verb Forms (V1–V5)** | 30 reviewed high-frequency regular & irregular verbs with all five forms, grammar context matrix, spelling rules, flashcards, and quiz. |
+| **Modal Verbs** | Complete guide to all 12 modals (`Can` to `Ought to`) with politeness guides and key comparisons (`Can vs Could`, `Should vs Must`, etc.). |
+| **6-Direction Translation** | Natural translation across English, Telugu, and Hindi — supports native scripts, Romanized Telugu/Hindi, and mixed input. |
+| **Android Notifications** | Floating pill bottom bar (**Home · Learn · Speak · Practice · Profile**), Daily 5 Words alerts, custom AM/PM reminders, back button, and deep links. |
+| **Cross-Device Sync** | Same Supabase backend for Web and Android with email/password auth, strict account isolation, and IndexedDB offline support. |
+
+---
+
+## Tech Stack
+
+- **Frontend**: React 19, TypeScript (strict), Vite 6, Tailwind CSS v4, Framer Motion, Zustand, TanStack Query, i18next (`EN`, `TE`, `HI`)
+- **Offline Storage**: IndexedDB via Dexie.js + `vite-plugin-pwa`
+- **Backend & Auth**: Supabase (PostgreSQL + RLS + Email/Password Auth)
+- **AI Engine**: Server-side `/api/ai` proxy supporting **Google Gemini** (`gemini-3-flash-preview`) with **OpenRouter** free-tier fallback (keys never exposed in browser code)
+- **Mobile**: Capacitor 9 (Android APK)
+
+---
+
+## Quick Start (Local Web)
 
 ```bash
+git clone https://github.com/Suryanaidu123/Vocabmate.git
+cd Vocabmate
 npm install
+cp .env.example .env
+# Add your Supabase & AI keys inside .env
 npm run dev
-npm run typecheck
-npm run test
+```
+
+Open **`http://localhost:5173/`** in your browser.
+
+### Environment Variables (`.env`)
+
+| Variable | Purpose | Scope |
+| :--- | :--- | :--- |
+| `VITE_SUPABASE_URL` | Supabase project URL | Public (frontend) |
+| `VITE_SUPABASE_ANON_KEY` | Supabase anon key | Public (frontend) |
+| `AI_PROVIDER` | `auto` \| `gemini` \| `openrouter` | Server-side only |
+| `GEMINI_API_KEY` | Google Gemini API key | Server-side only |
+| `OPENROUTER_API_KEY` | OpenRouter API key (fallback) | Server-side only |
+
+> Never commit `.env` or prefix AI API keys with `VITE_`.
+
+---
+
+## Android APK Installation
+
+1. Download [**`VocabMate-debug.apk`**](https://github.com/Suryanaidu123/Vocabmate/raw/main/releases/VocabMate-debug.apk) on your Android phone.
+2. Tap the file and allow **Install unknown apps** if prompted.
+3. Sign in with the same email & password used on the website — your progress syncs automatically.
+
+### Rebuild APK from Source
+
+```powershell
 npm run build
+npx cap sync android
+$env:ANDROID_HOME = "$env:LOCALAPPDATA\Android\Sdk"
+cd android
+.\gradlew.bat assembleDebug
+```
+
+---
+
+## Database Setup (Supabase)
+
+Run these migrations in order inside your Supabase **SQL Editor**:
+
+1. `supabase/migrations/001_initial_schema.sql`
+2. `supabase/migrations/002_roadmap_progression.sql`
+3. `supabase/migrations/003_daily_words.sql`
+4. `supabase/migrations/004_fluency_and_byok.sql`
+5. `supabase/migrations/005_reminders_and_sync.sql`
+
+---
+
+## Verification Scripts
+
+```bash
+npm run typecheck   # Strict TypeScript check
+npm run test        # Vitest unit & integration suite (45 tests)
+npm run build       # Production Vite + PWA bundle
 ```
